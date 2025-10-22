@@ -4,9 +4,13 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -17,6 +21,8 @@ import com.example.attandance.components.AttendanceRecord
 import com.example.attandance.components.AttendanceRecordCard
 import com.example.attandance.components.AttendanceStatus
 import com.example.attandance.ui.theme.AttandanceTheme
+import java.text.SimpleDateFormat
+import java.util.*
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -24,52 +30,139 @@ fun AttendanceHistoryScreen(
     onNavigateBack: () -> Unit,
     onNavigateToProfile: () -> Unit
 ) {
-    // Sample attendance records
-    val attendanceRecords = remember {
+    // Sample attendance records with more dates for Ganpat University
+    val allAttendanceRecords = remember {
         listOf(
+            // Today's records
             AttendanceRecord(
                 subjectName = "Mobile Application Development",
-                date = "2024-01-15",
+                date = "2024-01-20",
                 time = "09:00 AM",
                 status = AttendanceStatus.PRESENT,
-                sessionId = "SES001"
+                sessionId = "GU2024001"
             ),
             AttendanceRecord(
-                subjectName = "Database Systems",
-                date = "2024-01-15",
+                subjectName = "Database Management Systems",
+                date = "2024-01-20",
                 time = "11:00 AM",
                 status = AttendanceStatus.PRESENT,
-                sessionId = "SES002"
+                sessionId = "GU2024002"
             ),
             AttendanceRecord(
                 subjectName = "Software Engineering",
-                date = "2024-01-15",
+                date = "2024-01-20",
                 time = "02:00 PM",
-                status = AttendanceStatus.LATE,
-                sessionId = "SES003"
+                status = AttendanceStatus.PRESENT,
+                sessionId = "GU2024003"
             ),
             AttendanceRecord(
                 subjectName = "Computer Networks",
-                date = "2024-01-14",
+                date = "2024-01-20",
                 time = "04:00 PM",
+                status = AttendanceStatus.PRESENT,
+                sessionId = "GU2024004"
+            ),
+            // Yesterday's records
+            AttendanceRecord(
+                subjectName = "Mobile Application Development",
+                date = "2024-01-19",
+                time = "09:00 AM",
+                status = AttendanceStatus.LATE,
+                sessionId = "GU2024005"
+            ),
+            AttendanceRecord(
+                subjectName = "Database Management Systems",
+                date = "2024-01-19",
+                time = "11:00 AM",
+                status = AttendanceStatus.PRESENT,
+                sessionId = "GU2024006"
+            ),
+            AttendanceRecord(
+                subjectName = "Software Engineering",
+                date = "2024-01-19",
+                time = "02:00 PM",
                 status = AttendanceStatus.ABSENT,
-                sessionId = "SES004"
+                sessionId = "GU2024007"
+            ),
+            AttendanceRecord(
+                subjectName = "Computer Networks",
+                date = "2024-01-19",
+                time = "04:00 PM",
+                status = AttendanceStatus.PRESENT,
+                sessionId = "GU2024008"
+            ),
+            // Previous week records
+            AttendanceRecord(
+                subjectName = "Mobile Application Development",
+                date = "2024-01-18",
+                time = "09:00 AM",
+                status = AttendanceStatus.PRESENT,
+                sessionId = "GU2024009"
+            ),
+            AttendanceRecord(
+                subjectName = "Database Management Systems",
+                date = "2024-01-18",
+                time = "11:00 AM",
+                status = AttendanceStatus.PRESENT,
+                sessionId = "GU2024010"
+            ),
+            AttendanceRecord(
+                subjectName = "Software Engineering",
+                date = "2024-01-18",
+                time = "02:00 PM",
+                status = AttendanceStatus.PRESENT,
+                sessionId = "GU2024011"
+            ),
+            AttendanceRecord(
+                subjectName = "Computer Networks",
+                date = "2024-01-18",
+                time = "04:00 PM",
+                status = AttendanceStatus.LATE,
+                sessionId = "GU2024012"
             ),
             AttendanceRecord(
                 subjectName = "Mobile Application Development",
-                date = "2024-01-14",
+                date = "2024-01-17",
                 time = "09:00 AM",
                 status = AttendanceStatus.PRESENT,
-                sessionId = "SES005"
+                sessionId = "GU2024013"
             ),
             AttendanceRecord(
-                subjectName = "Database Systems",
-                date = "2024-01-14",
+                subjectName = "Database Management Systems",
+                date = "2024-01-17",
                 time = "11:00 AM",
                 status = AttendanceStatus.PRESENT,
-                sessionId = "SES006"
+                sessionId = "GU2024014"
+            ),
+            AttendanceRecord(
+                subjectName = "Software Engineering",
+                date = "2024-01-17",
+                time = "02:00 PM",
+                status = AttendanceStatus.PRESENT,
+                sessionId = "GU2024015"
+            ),
+            AttendanceRecord(
+                subjectName = "Computer Networks",
+                date = "2024-01-17",
+                time = "04:00 PM",
+                status = AttendanceStatus.ABSENT,
+                sessionId = "GU2024016"
             )
         )
+    }
+    
+    // Date selection state
+    var selectedDate by remember { mutableStateOf(Date()) }
+    var showDatePicker by remember { mutableStateOf(false) }
+    
+    // Format selected date
+    val dateFormatter = SimpleDateFormat("EEEE, MMMM dd, yyyy", Locale.getDefault())
+    val dateKeyFormatter = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+    val selectedDateKey = dateKeyFormatter.format(selectedDate)
+    
+    // Filter records by selected date
+    val attendanceRecords = remember(selectedDateKey, allAttendanceRecords) {
+        allAttendanceRecords.filter { it.date == selectedDateKey }
     }
     
     var selectedFilter by remember { mutableStateOf("All") }
@@ -85,15 +178,41 @@ fun AttendanceHistoryScreen(
         }
     }
     
+    // Date navigation functions
+    fun navigateToPreviousDay() {
+        val calendar = Calendar.getInstance()
+        calendar.time = selectedDate
+        calendar.add(Calendar.DAY_OF_MONTH, -1)
+        selectedDate = calendar.time
+    }
+    
+    fun navigateToNextDay() {
+        val calendar = Calendar.getInstance()
+        calendar.time = selectedDate
+        calendar.add(Calendar.DAY_OF_MONTH, 1)
+        selectedDate = calendar.time
+    }
+    
+    fun navigateToToday() {
+        selectedDate = Date()
+    }
+    
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { 
-                    Text(
-                        text = "Attendance History",
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold
-                    )
+                    Column {
+                        Text(
+                            text = "Attendance History",
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = dateFormatter.format(selectedDate),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
@@ -101,6 +220,9 @@ fun AttendanceHistoryScreen(
                     }
                 },
                 actions = {
+                    IconButton(onClick = { showDatePicker = true }) {
+                        Icon(Icons.Default.CalendarToday, contentDescription = "Select Date")
+                    }
                     IconButton(onClick = onNavigateToProfile) {
                         Icon(Icons.Default.Person, contentDescription = "Profile")
                     }
@@ -113,6 +235,63 @@ fun AttendanceHistoryScreen(
                 .fillMaxSize()
                 .padding(paddingValues)
         ) {
+            // Date Navigation Controls
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                shape = RoundedCornerShape(12.dp),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconButton(
+                        onClick = { navigateToPreviousDay() },
+                        modifier = Modifier.size(40.dp)
+                    ) {
+                        Icon(
+                            Icons.Default.ChevronLeft,
+                            contentDescription = "Previous Day",
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+                    
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(
+                            text = dateFormatter.format(selectedDate),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                        TextButton(
+                            onClick = { navigateToToday() },
+                            modifier = Modifier.padding(top = 4.dp)
+                        ) {
+                            Text(
+                                text = "Today",
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
+                    }
+                    
+                    IconButton(
+                        onClick = { navigateToNextDay() },
+                        modifier = Modifier.size(40.dp)
+                    ) {
+                        Icon(
+                            Icons.Default.ChevronRight,
+                            contentDescription = "Next Day",
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+                }
+            }
             // Filter Chips
             LazyRow(
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
@@ -235,8 +414,14 @@ fun AttendanceHistoryScreen(
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "Try changing the filter or check back later",
+                            text = "No classes scheduled for ${dateFormatter.format(selectedDate)}",
                             style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = "Try selecting a different date or check back later",
+                            style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
@@ -251,6 +436,36 @@ fun AttendanceHistoryScreen(
                     }
                 }
             }
+        }
+    }
+    
+    // Date Picker Dialog
+    if (showDatePicker) {
+        val datePickerState = rememberDatePickerState(
+            initialSelectedDateMillis = selectedDate.time
+        )
+        
+        DatePickerDialog(
+            onDismissRequest = { showDatePicker = false },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        datePickerState.selectedDateMillis?.let { millis ->
+                            selectedDate = Date(millis)
+                        }
+                        showDatePicker = false
+                    }
+                ) {
+                    Text("OK")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDatePicker = false }) {
+                    Text("Cancel")
+                }
+            }
+        ) {
+            DatePicker(state = datePickerState)
         }
     }
 }

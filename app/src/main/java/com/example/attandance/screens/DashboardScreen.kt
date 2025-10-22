@@ -23,11 +23,13 @@ import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.*
 
-data class QuickAction(
-    val title: String,
-    val icon: ImageVector,
-    val color: Color,
-    val onClick: () -> Unit
+
+data class Subject(
+    val id: String,
+    val name: String,
+    val time: String,
+    val room: String,
+    val instructor: String
 )
 
 data class StatisticCard(
@@ -45,11 +47,6 @@ fun DashboardScreen(
     onNavigateToProfile: () -> Unit,
     onNavigateToHistory: () -> Unit,
     onNavigateToSettings: () -> Unit,
-    onNavigateToNotifications: () -> Unit = {},
-    onNavigateToCalendar: () -> Unit = {},
-    onNavigateToAnalytics: () -> Unit = {},
-    onNavigateToHelp: () -> Unit = {},
-    onNavigateToAbout: () -> Unit = {},
     onLogout: () -> Unit = {}
 ) {
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
@@ -63,11 +60,13 @@ fun DashboardScreen(
         SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())
     }
     
-    // Sample data
+    // Sample data for Ganpat University
     val todaySubjects = remember {
         listOf(
-            Subject("1", "Mobile Application Development", "09:00 AM", "Lab 101", "Dr. Smith"),
-            Subject("2", "Database Systems", "11:00 AM", "Room 205", "Prof. Johnson")
+            Subject("1", "Mobile Application Development", "09:00 AM", "Lab 201", "Dr. Priya Sharma"),
+            Subject("2", "Database Management Systems", "11:00 AM", "Room 305", "Prof. Rajesh Kumar"),
+            Subject("3", "Software Engineering", "02:00 PM", "Lab 102", "Dr. Amit Patel"),
+            Subject("4", "Computer Networks", "04:00 PM", "Room 208", "Prof. Neha Gupta")
         )
     }
     
@@ -86,42 +85,6 @@ fun DashboardScreen(
                 subtitle = "Remaining",
                 icon = Icons.Default.Schedule,
                 color = androidx.compose.ui.graphics.Color(0xFF4CAF50)
-            ),
-            StatisticCard(
-                title = "Streak",
-                value = "5 days",
-                subtitle = "Current",
-                icon = Icons.Default.LocalFireDepartment,
-                color = androidx.compose.ui.graphics.Color(0xFFF44336)
-            )
-        )
-    }
-    
-    val quickActions = remember {
-        listOf(
-            QuickAction(
-                title = "Mark Attendance",
-                icon = Icons.Default.CheckCircle,
-                color = androidx.compose.ui.graphics.Color(0xFF2196F3),
-                onClick = { /* Handle mark attendance */ }
-            ),
-            QuickAction(
-                title = "View History",
-                icon = Icons.Default.History,
-                color = androidx.compose.ui.graphics.Color(0xFF4CAF50),
-                onClick = onNavigateToHistory
-            ),
-            QuickAction(
-                title = "Calendar",
-                icon = Icons.Default.CalendarMonth,
-                color = androidx.compose.ui.graphics.Color(0xFFF44336),
-                onClick = onNavigateToCalendar
-            ),
-            QuickAction(
-                title = "Analytics",
-                icon = Icons.Default.Analytics,
-                color = androidx.compose.ui.graphics.Color(0xFF2196F3),
-                onClick = onNavigateToAnalytics
             )
         )
     }
@@ -130,8 +93,8 @@ fun DashboardScreen(
         drawerState = drawerState,
         drawerContent = {
             NavigationDrawer(
-                userName = "John Doe",
-                userEmail = "john.doe@university.edu",
+                userName = "Pratham Rajbhar",
+                userEmail = "pratham.rajbhar@ganpatuniversity.ac.in",
                 onNavigateToProfile = {
                     scope.launch { drawerState.close() }
                     onNavigateToProfile()
@@ -146,26 +109,6 @@ fun DashboardScreen(
                 },
                 onNavigateToDashboard = {
                     scope.launch { drawerState.close() }
-                },
-                onNavigateToNotifications = {
-                    scope.launch { drawerState.close() }
-                    onNavigateToNotifications()
-                },
-                onNavigateToCalendar = {
-                    scope.launch { drawerState.close() }
-                    onNavigateToCalendar()
-                },
-                onNavigateToAnalytics = {
-                    scope.launch { drawerState.close() }
-                    onNavigateToAnalytics()
-                },
-                onNavigateToHelp = {
-                    scope.launch { drawerState.close() }
-                    onNavigateToHelp()
-                },
-                onNavigateToAbout = {
-                    scope.launch { drawerState.close() }
-                    onNavigateToAbout()
                 },
                 onLogout = {
                     scope.launch { drawerState.close() }
@@ -202,11 +145,6 @@ fun DashboardScreen(
                             Icon(Icons.Default.Menu, contentDescription = "Menu")
                         }
                     },
-                    actions = {
-                        IconButton(onClick = onNavigateToNotifications) {
-                            Icon(Icons.Default.Notifications, contentDescription = "Notifications")
-                        }
-                    }
                 )
             }
         ) { paddingValues ->
@@ -230,7 +168,7 @@ fun DashboardScreen(
                             modifier = Modifier.padding(20.dp)
                         ) {
                             Text(
-                                text = "Good morning, John!",
+                                text = "Good morning, Pratham!",
                                 style = MaterialTheme.typography.headlineSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -262,24 +200,6 @@ fun DashboardScreen(
                     }
                 }
                 
-                // Quick Actions
-                item {
-                    Text(
-                        text = "Quick Actions",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-                
-                item {
-                    LazyRow(
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        items(quickActions) { action ->
-                            QuickActionCard(action = action)
-                        }
-                    }
-                }
                 
                 // Today's Classes
                 item {
@@ -348,46 +268,6 @@ private fun StatisticCard(stat: StatisticCard) {
     }
 }
 
-@Composable
-private fun QuickActionCard(action: QuickAction) {
-    Card(
-        modifier = Modifier.width(120.dp),
-        shape = RoundedCornerShape(12.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-        onClick = action.onClick
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Surface(
-                modifier = Modifier.size(40.dp),
-                shape = RoundedCornerShape(8.dp),
-                color = action.color.copy(alpha = 0.1f)
-            ) {
-                Box(
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = action.icon,
-                        contentDescription = action.title,
-                        tint = action.color,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
-            }
-            
-            Spacer(modifier = Modifier.height(8.dp))
-            
-            Text(
-                text = action.title,
-                style = MaterialTheme.typography.bodySmall,
-                fontWeight = FontWeight.Medium,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center
-            )
-        }
-    }
-}
 
 @Preview(showBackground = true)
 @Composable

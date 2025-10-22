@@ -19,10 +19,10 @@ import com.example.attandance.ui.theme.AttandanceTheme
 
 @Composable
 fun LoginScreen(
-    onNavigateToSubjectSelection: () -> Unit
+    onNavigateToDashboard: () -> Unit
 ) {
-    var username by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
+    var username by remember { mutableStateOf("pratham.rajbhar") }
+    var password by remember { mutableStateOf("123") }
     var passwordVisible by remember { mutableStateOf(false) }
     var isLoading by remember { mutableStateOf(false) }
     
@@ -114,7 +114,7 @@ fun LoginScreen(
             onClick = {
                 isLoading = true
                 // Simulate login process
-                onNavigateToSubjectSelection()
+                onNavigateToDashboard()
             },
             enabled = username.isNotBlank() && password.isNotBlank() && !isLoading
         )
@@ -135,7 +135,7 @@ fun LoginScreen(
 fun LoginScreenPreview() {
     AttandanceTheme {
         LoginScreen(
-            onNavigateToSubjectSelection = { }
+            onNavigateToDashboard = { }
         )
     }
 }

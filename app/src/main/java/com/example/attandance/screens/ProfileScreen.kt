@@ -75,7 +75,7 @@ fun ProfileScreen(
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = "JD",
+                                text = "PR",
                                 style = MaterialTheme.typography.headlineLarge,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onPrimary
@@ -86,13 +86,13 @@ fun ProfileScreen(
                     Spacer(modifier = Modifier.height(16.dp))
                     
                     Text(
-                        text = "John Doe",
+                        text = "Pratham Rajbhar",
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold
                     )
                     
                     Text(
-                        text = "john.doe@university.edu",
+                        text = "pratham.rajbhar@ganpatuniversity.ac.in",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -104,7 +104,7 @@ fun ProfileScreen(
                         shape = RoundedCornerShape(8.dp)
                     ) {
                         Text(
-                            text = "Student ID: 2024001",
+                            text = "Student ID: GU2024001",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
@@ -113,7 +113,7 @@ fun ProfileScreen(
                 }
             }
             
-            // Academic Information
+            // Basic Information
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp),
@@ -123,7 +123,7 @@ fun ProfileScreen(
                     modifier = Modifier.padding(16.dp)
                 ) {
                     Text(
-                        text = "Academic Information",
+                        text = "Basic Information",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
@@ -133,7 +133,13 @@ fun ProfileScreen(
                     ProfileInfoRow(
                         icon = Icons.Default.School,
                         label = "Program",
-                        value = "Computer Science"
+                        value = "Bachelor of Technology (B.Tech)"
+                    )
+                    
+                    ProfileInfoRow(
+                        icon = Icons.Default.Class,
+                        label = "Branch",
+                        value = "Computer Science & Engineering"
                     )
                     
                     ProfileInfoRow(
@@ -143,56 +149,10 @@ fun ProfileScreen(
                     )
                     
                     ProfileInfoRow(
-                        icon = Icons.Default.CalendarToday,
-                        label = "Academic Year",
-                        value = "2024-2025"
-                    )
-                    
-                    ProfileInfoRow(
                         icon = Icons.Default.LocationOn,
-                        label = "Campus",
-                        value = "Main Campus"
+                        label = "University",
+                        value = "Ganpat University, India"
                     )
-                }
-            }
-            
-            // Attendance Statistics
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp)
-                ) {
-                    Text(
-                        text = "Attendance Statistics",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold
-                    )
-                    
-                    Spacer(modifier = Modifier.height(12.dp))
-                    
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceEvenly
-                    ) {
-                        StatisticItem(
-                            value = "85%",
-                            label = "Overall",
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        StatisticItem(
-                            value = "42",
-                            label = "Present",
-                            color = MaterialTheme.colorScheme.secondary
-                        )
-                        StatisticItem(
-                            value = "8",
-                            label = "Absent",
-                            color = MaterialTheme.colorScheme.error
-                        )
-                    }
                 }
             }
             
@@ -245,28 +205,6 @@ private fun ProfileInfoRow(
     }
 }
 
-@Composable
-private fun StatisticItem(
-    value: String,
-    label: String,
-    color: androidx.compose.ui.graphics.Color
-) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(
-            text = value,
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold,
-            color = color
-        )
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-    }
-}
 
 @Preview(showBackground = true)
 @Composable

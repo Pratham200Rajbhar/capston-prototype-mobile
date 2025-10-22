@@ -29,11 +29,6 @@ fun NavigationDrawer(
     onNavigateToHistory: () -> Unit,
     onNavigateToSettings: () -> Unit,
     onNavigateToDashboard: () -> Unit = {},
-    onNavigateToNotifications: () -> Unit = {},
-    onNavigateToCalendar: () -> Unit = {},
-    onNavigateToAnalytics: () -> Unit = {},
-    onNavigateToHelp: () -> Unit = {},
-    onNavigateToAbout: () -> Unit = {},
     onLogout: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -104,11 +99,6 @@ fun NavigationDrawer(
                 onNavigateToHistory = onNavigateToHistory,
                 onNavigateToSettings = onNavigateToSettings,
                 onNavigateToDashboard = onNavigateToDashboard,
-                onNavigateToNotifications = onNavigateToNotifications,
-                onNavigateToCalendar = onNavigateToCalendar,
-                onNavigateToAnalytics = onNavigateToAnalytics,
-                onNavigateToHelp = onNavigateToHelp,
-                onNavigateToAbout = onNavigateToAbout,
                 onLogout = onLogout
             )) { item ->
                 NavigationDrawerItem(
@@ -128,24 +118,13 @@ private fun getDrawerItems(
     onNavigateToHistory: () -> Unit,
     onNavigateToSettings: () -> Unit,
     onNavigateToDashboard: () -> Unit,
-    onNavigateToNotifications: () -> Unit,
-    onNavigateToCalendar: () -> Unit,
-    onNavigateToAnalytics: () -> Unit,
-    onNavigateToHelp: () -> Unit,
-    onNavigateToAbout: () -> Unit,
     onLogout: () -> Unit
 ): List<DrawerItem> {
     return listOf(
         DrawerItem("Dashboard", Icons.Default.Dashboard, onNavigateToDashboard),
-        DrawerItem("Today's Classes", Icons.Default.School, {}),
         DrawerItem("Attendance History", Icons.Default.History, onNavigateToHistory),
-        DrawerItem("Calendar", Icons.Default.CalendarMonth, onNavigateToCalendar),
-        DrawerItem("Analytics", Icons.Default.Analytics, onNavigateToAnalytics),
-        DrawerItem("Notifications", Icons.Default.Notifications, onNavigateToNotifications),
         DrawerItem("Profile", Icons.Default.Person, onNavigateToProfile),
         DrawerItem("Settings", Icons.Default.Settings, onNavigateToSettings),
-        DrawerItem("Help & Support", Icons.Default.Help, onNavigateToHelp),
-        DrawerItem("About", Icons.Default.Info, onNavigateToAbout),
         DrawerItem("Logout", Icons.Default.Logout, onLogout)
     )
 }
@@ -155,8 +134,8 @@ private fun getDrawerItems(
 fun NavigationDrawerPreview() {
     AttandanceTheme {
         NavigationDrawer(
-            userName = "John Doe",
-            userEmail = "john.doe@university.edu",
+            userName = "Pratham Rajbhar",
+            userEmail = "pratham.rajbhar@ganpatuniversity.ac.in",
             onNavigateToProfile = { },
             onNavigateToHistory = { },
             onNavigateToSettings = { },

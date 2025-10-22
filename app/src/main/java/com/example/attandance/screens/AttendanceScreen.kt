@@ -29,14 +29,13 @@ fun AttendanceScreen(
     onNavigateToHistory: () -> Unit
 ) {
     var isCapturing by remember { mutableStateOf(false) }
-    var isRecording by remember { mutableStateOf(false) }
     var attendanceMarked by remember { mutableStateOf(false) }
     
-    // Sample subject data
+    // Sample subject data for Ganpat University
     val subject = remember(subjectId) {
         when (subjectId) {
             "1" -> "Mobile Application Development"
-            "2" -> "Database Systems"
+            "2" -> "Database Management Systems"
             "3" -> "Software Engineering"
             "4" -> "Computer Networks"
             else -> "Unknown Subject"
@@ -128,7 +127,7 @@ fun AttendanceScreen(
                 elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
             ) {
                 Column(
-                    modifier = Modifier.padding(16.dp),
+                    modifier = Modifier.padding(24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
@@ -137,12 +136,12 @@ fun AttendanceScreen(
                         fontWeight = FontWeight.Bold
                     )
                     
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(20.dp))
                     
                     // Camera Preview Placeholder
                     Surface(
                         modifier = Modifier
-                            .size(200.dp)
+                            .size(180.dp)
                             .clip(RoundedCornerShape(12.dp)),
                         color = MaterialTheme.colorScheme.surfaceVariant
                     ) {
@@ -165,77 +164,15 @@ fun AttendanceScreen(
                         }
                     }
                     
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(20.dp))
                     
-                    IconButton(
+                    PrimaryButton(
                         text = if (isCapturing) "Capturing..." else "Capture Face",
-                        icon = {
-                            Icon(
-                                imageVector = if (isCapturing) Icons.Default.Stop else Icons.Default.CameraAlt,
-                                contentDescription = "Capture"
-                            )
-                        },
                         onClick = {
                             isCapturing = !isCapturing
                         },
                         enabled = !attendanceMarked
                     )
-                }
-            }
-            
-            // Background & Audio Section
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                // Background Capture
-                Card(
-                    modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(12.dp),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-                ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.PhotoCamera,
-                            contentDescription = "Background",
-                            modifier = Modifier.size(32.dp),
-                            tint = MaterialTheme.colorScheme.primary
-                        )
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Text(
-                            text = "Background",
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.Medium
-                        )
-                    }
-                }
-                
-                // Audio Recording
-                Card(
-                    modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(12.dp),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-                ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Icon(
-                            imageVector = if (isRecording) Icons.Default.Stop else Icons.Default.Mic,
-                            contentDescription = "Audio",
-                            modifier = Modifier.size(32.dp),
-                            tint = if (isRecording) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
-                        )
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Text(
-                            text = if (isRecording) "Recording" else "Audio",
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.Medium
-                        )
-                    }
                 }
             }
             
@@ -251,16 +188,16 @@ fun AttendanceScreen(
                     )
                 ) {
                     Column(
-                        modifier = Modifier.padding(16.dp),
+                        modifier = Modifier.padding(20.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Icon(
                             imageVector = Icons.Default.CheckCircle,
                             contentDescription = "Success",
-                            modifier = Modifier.size(48.dp),
+                            modifier = Modifier.size(40.dp),
                             tint = MaterialTheme.colorScheme.primary
                         )
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(12.dp))
                         Text(
                             text = "Attendance Marked Successfully!",
                             style = MaterialTheme.typography.titleMedium,
