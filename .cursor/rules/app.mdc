@@ -1,0 +1,40 @@
+---
+alwaysApply: true
+---
+
+Create a modern, production-level student attendance mobile app UI using Kotlin Jetpack Compose.
+
+Requirements:
+- Implement only the UI part (no logic or backend code).
+- Add smooth navigation between screens using Jetpack Compose Navigation.
+- Include the following screens:
+    - SplashScreen
+    - LoginScreen
+    - SubjectSelectionScreen (show all subjects for today’s date)
+    - AttendanceScreen (capture face, background, audio, show session & subject info)
+    - AttendanceHistoryScreen (list of all attendances with subject, date, status)
+    - ProfileScreen
+    - SettingsScreen
+    - ErrorScreen
+
+UI Components to include on relevant screens:
+- **App Bar:** Show screen title and optional actions.
+- **Navigation Drawer:** Available after login. Shows navigation links to Profile, History, Settings, Logout.
+- **Bottom Navigation Bar:** For quick access to main sections: Attendance, History, Profile, Settings.
+- All screens should use Material 3 design components (use M3 theme and best practices).
+- Create composables for reusable UI (e.g., subject card, attendance record card, custom buttons).
+- NavHost with routes for all screens. All transitions should be smooth and visually clear.
+- Each screen should be visually appealing, production-level quality, properly spaced, good typography, clear buttons.
+- Placeholder content for data (e.g., sample subject list, attendance history, profile info, etc.).
+- No logic, just navigation and visuals. No API, database, or AI integrations yet.
+
+Project Structure:
+- /screens/: all screen composables (one per screen)
+- /components/: composables for reusable UI widgets
+- /navigation/: navigation setup (NavHost, NavController, routes)
+- /theme/: Material design theming setup
+
+Output:
+- Complete Kotlin code files for screens, navigation, theming, and components.
+- Modern UI with AppBar, Drawer, and BottomNavigation for a clean, professional experience.
+
